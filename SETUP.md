@@ -78,6 +78,8 @@ Run the commands below in a terminal, one step at a time.
 
 10. Open `http://localhost:4321` to see your site. It should show the Crawl Notes home page and demo posts.
 
+    New sites start in staging, which hides them from search engines. That's fine on your computer. If you put a copy online, select **Go live** in **Settings > General > Site Status** at launch.
+
 ## Using it again later
 
 To stop the site, press `Ctrl+C` in the terminal.
@@ -93,6 +95,7 @@ pnpm dev
 - **Your content stays local.** Posts, your admin account and uploaded images are saved only on your computer, and GitHub doesn't back them up.
 - **Keep your `.env` file.** It stays out of the repo. Losing it means losing any secrets encrypted with that key.
 - **Your passkey works only for your copy.** It won't sign you in to anyone else's site.
+- **To start over**, stop the site and delete `data.db`, `data.db-wal` and `data.db-shm` in the `seo-demo` folder, then run `pnpm dev` and set it up again. Delete all three files, because EmDash won't start if only `data.db` is missing.
 
 ## If something goes wrong
 

@@ -51,8 +51,10 @@ This demo is set up for local use. Before putting a copy online:
 
 1. Add your live domain to `image.domains` in [`astro.config.mjs`](seo-demo/astro.config.mjs).
 2. Set your Site URL in the EmDash admin.
-3. Keep the site out of search results until launch. EmDash 1.4.0 doesn't include the staging protection described in its documentation.
+3. Select **Go live** in **Settings > General > Site Status** at launch. New sites start in staging, which adds `noindex, nofollow` to every page.
 
 ## Versions tested
 
-EmDash 1.4.0 and Astro 7.4.7, tested on November 6, 2026.
+The report tested EmDash 1.4.0 and Astro 7.4.7 on November 6, 2026.
+
+The demo now runs EmDash 1.6.0 and Astro 7.4.13. Its SEO checks were run again on November 27, 2026, but the performance figures above weren't remeasured.

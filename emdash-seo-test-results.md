@@ -1,6 +1,6 @@
 # EmDash CMS: Technical SEO Test Results
 
-Tested November 6, 2026 on EmDash 1.4.0, using the Blog template with Node.js and SQLite on a local machine.
+Tested November 6, 2026 on EmDash 1.4.0, using the Blog template with Node.js and SQLite on a local machine. The demo has since moved to EmDash 1.6.0. See [Update for EmDash 1.6.0](#update-for-emdash-160) for what changed.
 
 ## Verdict
 
@@ -8,7 +8,7 @@ EmDash has strong SEO foundations, but it isn't ready to launch straight from th
 
 It suits new, content-led sites with developer support. For a large migration, test your own content first, because the WordPress import and Cloudflare hosting weren't part of this test.
 
-**Biggest launch risk:** version 1.4.0 can be indexed as soon as it's deployed. The documentation describes automatic staging protection, but that feature isn't in this release.
+**Biggest launch risk:** version 1.4.0 can be indexed as soon as it's deployed. The documentation describes automatic staging protection, but that feature isn't in this release. EmDash 1.5.0 added it, so use 1.5.0 or later.
 
 ## What worked
 
@@ -65,7 +65,7 @@ These aren't fixed in the demo, so plan for them on a real project.
 
 | Limit | What to do |
 | --- | --- |
-| No staging protection in 1.4.0 | Protect pre-launch sites with a password or noindex until a release includes staging |
+| Staging only hides pages from search. Visitors can still open them, and sites set up before 1.5.0 stay live after upgrading | Use a password for private previews, and check **Settings > General > Site Status** after upgrading |
 | Sitemap covers content entries only, not the homepage, categories or tags | Build a custom sitemap if those pages matter |
 | Featured images aren't added to the sitemap | Set an image in each page's SEO panel to include it |
 | Seed files can't carry SEO field values | Set them through the admin or API after import |
@@ -75,6 +75,14 @@ These aren't fixed in the demo, so plan for them on a real project.
 | The Node server sends no compression or cache headers | Put a CDN or reverse proxy in front of it |
 
 The "Disallow AI training" setting adds a `Content-Signal` line to robots.txt. Lighthouse reports this line as an unknown directive, and the SEO score dropped to about 92 in testing with the setting on. That reflects Lighthouse not recognizing the line, not a crawl problem.
+
+## Update for EmDash 1.6.0
+
+On November 27, 2026 the demo moved from EmDash 1.4.0 and Astro 7.4.7 to EmDash 1.6.0 and Astro 7.4.13. The SEO checks were run again on a local production build. The Lighthouse measurements above weren't.
+
+- **Staging now works.** EmDash 1.5.0 starts sites created through setup in staging. With staging on, every page tested had `noindex, nofollow`, which overrides the search page's own `noindex, follow`, and `robots.txt` was served with `no-store`. Select **Go live** in **Settings > General > Site Status** at launch. A site set up on an earlier version stays live after upgrading.
+- **Everything else held.** Canonicals, titles, descriptions, structured data, trailing-slash and rule redirects, pagination 404s, the sitemap, robots.txt, RSS and production image optimization behaved as they did on 1.4.0.
+- **Template updates.** The demo picked up the Blog template's fixes for 1.5.0 and 1.6.0. They keep the footer theme switcher working in production builds and handle search being unavailable. They also drop the deprecated `scheduling` collection flag (scheduling is now on by default) and set cache hints before 404s.
 
 ## Not tested
 
@@ -90,5 +98,5 @@ The "Disallow AI training" setting adds a `Content-Signal` line to robots.txt. L
 
 - [EmDash website](https://emdashcms.com/)
 - [EmDash SEO documentation](https://docs.emdashcms.com/guides/seo/)
-- [Staging feature pull request #3716](https://github.com/emdash-cms/emdash/pull/3716), merged November 5, 2026, after version 1.4.0 was published on October 29, 2026
+- [Staging feature pull request #3716](https://github.com/emdash-cms/emdash/pull/3716), merged November 5, 2026, after version 1.4.0 was published on October 29, 2026, and released in [EmDash 1.5.0](https://github.com/emdash-cms/emdash/releases/tag/emdash%401.5.0) on November 11, 2026
 - [Google: Core Web Vitals thresholds](https://web.dev/articles/vitals)
