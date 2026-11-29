@@ -26,11 +26,12 @@ if (!slug) {
 
 const { entry: post, cacheHint } = await getEmDashEntry("posts", slug);
 
+// Set the hint before any 404 so publishing the post purges a cached miss.
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
 if (!post) {
 	return Astro.rewrite("/404");
 }
-
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 
 // Get featured image URL for OG fallback
 // The image may have src (external) or meta.storageKey (local)

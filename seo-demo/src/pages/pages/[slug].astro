@@ -19,11 +19,12 @@ if (!slug) {
 
 const { entry: page, cacheHint } = await getEmDashEntry("pages", slug);
 
+// Set the hint before any 404 so publishing the page purges a cached miss.
+if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
+
 if (!page) {
 	return Astro.rewrite("/404");
 }
-
-if (Astro.cache?.enabled) Astro.cache.set(cacheHint);
 const settings = await getSiteSettings();
 const { siteTitle } = resolveBlogSiteIdentity(settings);
 const seo = getSeoMeta(page, {
